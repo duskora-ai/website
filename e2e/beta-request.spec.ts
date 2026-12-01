@@ -135,6 +135,13 @@ for (const [name, width, height] of [['desktop', 1280, 900], ['phone', 375, 800]
       if (name === 'phone') expect(textBox!.y).toBeLessThan(formBox!.y);
     });
 
+    test('the first form field shows without scrolling', async ({ page }) => {
+      // Ad clicks land here, mostly on phones: the form must start within the first screen, even on a small one.
+      await page.setViewportSize({ width, height: name === 'phone' ? 667 : height });
+      const field = await page.getByLabel('Name').boundingBox();
+      expect(field!.y + field!.height).toBeLessThanOrEqual(name === 'phone' ? 667 : height);
+    });
+
     test('button is disabled while sending', async ({ page }) => {
       await page.unroute('**/beta-requests');
       let release!: () => void;

@@ -543,9 +543,17 @@ section[id] { scroll-margin-top: 80px; }
   .beta-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'intro' 'card' 'details'; }
   .beta-card { position: static; margin-top: 32px; }
 }
+/* Phones: the form starts within the first screen. Only the "what Duskora isn't" line stays above it (the yes-checks hide). */
 @media (max-width: 560px) {
-  .beta-page { padding: 40px 0 64px; }
-  .beta-card { padding: 22px 18px; }
+  .beta-page { padding: 28px 0 64px; }
+  .beta-intro .eyebrow { margin-bottom: 12px; }
+  .beta-intro h1 { margin-bottom: 12px; }
+  .beta-lede { font-size: 17px; margin-bottom: 16px; }
+  .beta-fit { padding: 12px 14px; }
+  .beta-fit h2, .beta-checks .yes { display: none; }
+  .beta-checks .no { margin-top: 0; padding-top: 0; border-top: 0; font-size: 14px; }
+  .beta-checks .no::before { top: 1px; }
+  .beta-card { margin-top: 20px; padding: 22px 18px; }
   .beta-perks { grid-template-columns: minmax(0, 1fr); }
 }
 .beta-form[hidden], #beta-done[hidden], .beta-follow[hidden], .beta-form input[hidden] { display: none !important; }
